@@ -54,11 +54,11 @@ end
 
 
 """
-    variable_shunt_admitance(pm::AbstractPowerModel; nw::Int=nw_id_default, bounded::Bool=true, report::Bool=true)
+    variable_shunt_admittance(pm::AbstractPowerModel; nw::Int=nw_id_default, bounded::Bool=true, report::Bool=true)
 
 Creates shunt susceptance variables `bs` for each shunt in the network.
 """
-function variable_shunt_admitance(pm::AbstractPowerModel; nw::Int=nw_id_default, bounded::Bool=true, report::Bool=true)
+function variable_shunt_admittance(pm::AbstractPowerModel; nw::Int=nw_id_default, bounded::Bool=true, report::Bool=true)
     bs = var(pm, nw)[:bs] = JuMP.@variable(pm.model,
         [i in ids(pm, nw, :shunt)], base_name="$(nw)_bs",
         start = comp_start_value(ref(pm, nw, :shunt, i), "bs_start")

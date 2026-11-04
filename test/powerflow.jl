@@ -47,7 +47,7 @@ for filename in test_files
         
         for (i, bus) in data["bus"]
             !(i in sol_pm["bus"] |> keys) && continue
-            !(i in sol_ps["bus"] |> keys) && continue
+            !(i in sol_ps["bus"] |> keys) && continue     
             @test isapprox(sol_pm["bus"][i]["vm"], sol_ps["bus"][i]["vm"]; atol=1e-4)
             @test isapprox(sol_pm["bus"][i]["va"], sol_ps["bus"][i]["va"]; atol=1e-4) 
         end

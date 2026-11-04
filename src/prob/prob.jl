@@ -29,7 +29,7 @@ function variable_standard_psse!(pm::AbstractPowerModel)
     _PM.variable_branch_power(pm, bounded = false)
     _PM.variable_branch_transform_magnitude(pm, bounded = true)
     PSSEModels.variable_load_power(pm, bounded = false)
-    PSSEModels.variable_shunt_admitance(pm, bounded = true)
+    PSSEModels.variable_shunt_admittance(pm, bounded = true)
     _PM.variable_dcline_power(pm, bounded = false)
 end
 

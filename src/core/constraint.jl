@@ -9,3 +9,14 @@ function constraint_fixed_load_power(pm::_PM.AbstractPowerModel, i::Int; nw::Int
     !isnothing(pd) && fix(pd[i], load_pd; force=true)
     !isnothing(qd) && fix(qd[i], load_qd; force=true)
 end
+
+
+function constraint_gen_reactive_bounds(pm::_PM.AbstractPowerModel, i::Int; nw::Int=nw_id_default)
+    if !(haskey(var(pm), :qg))
+        return
+    end    
+    gen = ref(pm, :gen, i)
+    qg  = var(pm, :qg, i)
+    JuMP.@constraint(pm.model, qg <= gen["qmax"])
+    JuMP.@constraint(pm.model, qg >= gen["qmin"])
+end

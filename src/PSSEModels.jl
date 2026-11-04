@@ -24,6 +24,6 @@ module PSSEModels
     export prepare_psse_data
     export ref_add_area_info!
     export ref_add_zone_info!
-    export ref_add_owner_info!
+    export ref_add_owner_info!    
     
 end # model
