@@ -96,6 +96,12 @@ function constraint_standard_psse_bus!(pm::AbstractPowerModel; nw::Int=nw_id_def
             for j in ref(pm, nw, :bus_gens, i)
                 constraint_gen_setpoint_active(pm, j; nw=nw)
             end
+
+            # only the total reactive power of the bus is determined, so one generator
+            # balances it and the others keep the value of the case
+            for j in collect(ref(pm, nw, :bus_gens, i))[2:end]
+                constraint_gen_setpoint_reactive(pm, j; nw=nw)
+            end
         end
     end
 end
