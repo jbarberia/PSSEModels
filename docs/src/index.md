@@ -13,7 +13,7 @@ PSSEModels.jl is built on three main pillars:
 
 This package is a "PowerModels Extension". It uses the same mathematical abstractions and data structures:
 -   **Data Model**: Uses the standard PowerModels "InfrastructureModels" dictionary format, enriched with PSS/E metadata.
--   **Formulations**: Plugs into the `AbstractPowerModel` hierarchy (ACP, ACR, DCP, etc.).
+-   **Formulations**: Implemented for ACP, ACR, DCP, DCMPP, DCPLL and NFA. Other formulations stop with an error message.
 -   **Solvers**: Compatible with any JuMP-supported solver (Ipopt, Gurobi, HiGHS).
 
 ## Getting Started

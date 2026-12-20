@@ -16,6 +16,8 @@ module PSSEModels
     include("core/utils.jl")
     include("form/apo.jl")
     include("form/acp.jl")
+    include("form/acr.jl")
+    include("form/unsupported.jl")
     include("prob/prob.jl")
 
     export psspy    

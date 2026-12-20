@@ -13,6 +13,8 @@ function set_start_values!(data::Dict{String, Any})
     for (i,bus) in data["bus"]
         bus["va_start"] = bus["va"]
         bus["vm_start"] = bus["vm"]
+        bus["vr_start"] = bus["vm"]*cos(bus["va"])
+        bus["vi_start"] = bus["vm"]*sin(bus["va"])
     end
 
     for (i,gen) in data["gen"]
