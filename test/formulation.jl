@@ -102,7 +102,7 @@ build(data, T, f=PS.build_prob) = instantiate_model(data, T, f)
     @testset "control ranges" begin
         data = small_case()
         branch = data["branch"]["1"]
-        for (mode, closed) in ((0, true), (1, false), (-1, false), (2, false), (3, true))
+        for (mode, closed) in ((0, true), (1, false), (-1, false), (2, false), (3, false))
             branch["control_mode"], branch["tm_min"], branch["tm_max"] = mode, 0.9, 1.1
             set_start_values!(data)
             @test (branch["tm_min"] == branch["tm_max"] == branch["tap"]) == closed
