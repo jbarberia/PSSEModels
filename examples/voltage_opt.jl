@@ -5,11 +5,12 @@ Este ejemplo muestra cómo crear un modelo de optimización personalizado extend
 El objetivo es maximizar la tensión en el nodo 2239 (Brandsen) utilizando las consignas de tensión de los parques eólicos de la provincia de Buenos Aires como variables de control.
 
 Para correr este ejemplo:
-1. Asegúrate de tener instalado Ipopt y PSSE2PowerModels.
-2. Ejecuta: `julia --project=. examples/voltage_opt.jl`
+1. Instala las dependencias: `julia --project=examples -e "using Pkg; Pkg.instantiate()"`
+2. Ejecuta: `julia --project=examples examples/voltage_opt.jl`
 """
 
 using PSSEModels
+using PSSE2PowerModels
 using PowerModels
 using Ipopt
 using JuMP

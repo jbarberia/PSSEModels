@@ -36,6 +36,15 @@ result = run_prob(data, ACPPowerModel, optimizer)
 println("Estado: ", result["termination_status"])
 ```
 
+## Ejemplos y tests
+Los ejemplos tienen su propio entorno (requiere Julia 1.11 o superior):
+```
+julia --project=examples -e "using Pkg; Pkg.instantiate()"
+julia --project=examples examples/run_opf.jl
+```
+Los tests se pueden correr completos con `Pkg.test()` o por partes, por ejemplo
+`Pkg.test(test_args=["formulation"])` o `Pkg.test(test_args=["ac", "ver2526pid"])`.
+
 ## Compatibilidad
 **Importante:** Debido a que PSS/E es tradicionalmente un programa de 32 bits, algunos archivos pueden presentar desafíos de precisión numérica. Se recomienda encarecidamente la siguiente configuración para **Ipopt**:
 
@@ -50,6 +59,6 @@ optimizer = JuMP.optimizer_with_attributes(
 
 ## Documentación
 La documentación completa, se puede generar en un sitio local:
-1. Abre Julia en la carpeta `docs/`.
-2. Ejecuta `include("make.jl")`.
+1. Instala las dependencias: `julia --project=docs -e "using Pkg; Pkg.instantiate()"`.
+2. Ejecuta `julia --project=docs docs/make.jl`.
 3. Abre `docs/build/index.html` en tu navegador.
