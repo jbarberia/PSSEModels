@@ -1,10 +1,12 @@
+# Run a single case with: Pkg.test(test_args=["ac", "ver2526pid"])
 const test_files = [
     joinpath(@__DIR__, "ver2526pid.sav"),
     joinpath(@__DIR__, "V28p_Trs_2633_sin_py.sav")
 ]
+const test_cases = filter(f -> splitext(basename(f))[1] in groups, test_files)
 
-for filename in test_files
-    @testset failfast=true "dc_powerflow: $(basename(filename))" begin
+for filename in (isempty(test_cases) ? test_files : test_cases)
+    "dc" in groups && @testset failfast=true "dc_powerflow: $(basename(filename))" begin
         data = prepare_psse_data(filename)
 
         results_pm = solve_dc_pf(data, optimizer)    
@@ -31,11 +33,13 @@ for filename in test_files
     end
 
 
-    @testset failfast=true "ac_powerflow: $(basename(filename))" begin
+    "ac" in groups && @testset failfast=true "ac_powerflow: $(basename(filename))" begin
         data = prepare_psse_data(filename)
 
         results_pm = solve_ac_pf(data, optimizer)    
-        results_pm["solution"]["branch"] = calc_branch_flow_ac(data)["branch"]
+        solved = deepcopy(data)
+        update_data!(solved, results_pm["solution"])
+        results_pm["solution"]["branch"] = calc_branch_flow_ac(solved)["branch"]
         sol_pm = results_pm["solution"]
         @test results_pm["termination_status"] in (LOCALLY_SOLVED, OPTIMAL)
         @test results_pm["primal_status"] == FEASIBLE_POINT
