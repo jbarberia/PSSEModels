@@ -42,8 +42,11 @@ Los ejemplos tienen su propio entorno (requiere Julia 1.11 o superior):
 julia --project=examples -e "using Pkg; Pkg.instantiate()"
 julia --project=examples examples/run_opf.jl
 ```
-Los tests se pueden correr completos con `Pkg.test()` o por partes, por ejemplo
-`Pkg.test(test_args=["formulation"])` o `Pkg.test(test_args=["ac", "ver2526pid"])`.
+Los tests se corren completos con `Pkg.test()`. Cada archivo también se puede correr solo:
+```
+julia --project=test -e "using Pkg; Pkg.instantiate()"
+julia --project=test test/formulation.jl
+```
 
 ## Compatibilidad
 **Importante:** Debido a que PSS/E es tradicionalmente un programa de 32 bits, algunos archivos pueden presentar desafíos de precisión numérica. Se recomienda encarecidamente la siguiente configuración para **Ipopt**:

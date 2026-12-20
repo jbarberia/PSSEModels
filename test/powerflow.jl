@@ -1,12 +1,25 @@
-# Run a single case with: Pkg.test(test_args=["ac", "ver2526pid"])
+using PSSE2PowerModels
+using PSSEModels
+using PowerModels
+using Ipopt
+using JuMP
+using Test
+
+optimizer = JuMP.optimizer_with_attributes(
+    Ipopt.Optimizer,
+    "tol"=>1e-4,
+    "max_iter"=>200,
+    "print_level"=>5,
+    "nlp_scaling_method"=>"none", # No es necesario en version 64 bits
+)
+
 const test_files = [
     joinpath(@__DIR__, "ver2526pid.sav"),
     joinpath(@__DIR__, "V28p_Trs_2633_sin_py.sav")
 ]
-const test_cases = filter(f -> splitext(basename(f))[1] in groups, test_files)
 
-for filename in (isempty(test_cases) ? test_files : test_cases)
-    "dc" in groups && @testset failfast=true "dc_powerflow: $(basename(filename))" begin
+for filename in test_files
+    @testset failfast=true "dc_powerflow: $(basename(filename))" begin
         data = prepare_psse_data(filename)
 
         results_pm = solve_dc_pf(data, optimizer)    
@@ -33,7 +46,7 @@ for filename in (isempty(test_cases) ? test_files : test_cases)
     end
 
 
-    "ac" in groups && @testset failfast=true "ac_powerflow: $(basename(filename))" begin
+    @testset failfast=true "ac_powerflow: $(basename(filename))" begin
         data = prepare_psse_data(filename)
 
         results_pm = solve_ac_pf(data, optimizer)    
