@@ -36,6 +36,20 @@ result = run_prob(data, ACPPowerModel, optimizer)
 println("Estado: ", result["termination_status"])
 ```
 
+## Ejemplos y tests
+El repositorio es un *workspace* de Julia (requiere Julia 1.12 o superior): `test`, `docs` y
+`examples` tienen su propio `Project.toml` y comparten el `Manifest.toml` de la raíz. Los
+ejemplos se corren así:
+```
+julia --project=examples -e "using Pkg; Pkg.instantiate()"
+julia --project=examples examples/run_opf.jl
+```
+Los tests se corren completos con `Pkg.test()`. Cada archivo también se puede correr solo:
+```
+julia --project=test -e "using Pkg; Pkg.instantiate()"
+julia --project=test test/formulation.jl
+```
+
 ## Compatibilidad
 **Importante:** Debido a que PSS/E es tradicionalmente un programa de 32 bits, algunos archivos pueden presentar desafíos de precisión numérica. Se recomienda encarecidamente la siguiente configuración para **Ipopt**:
 
@@ -50,6 +64,6 @@ optimizer = JuMP.optimizer_with_attributes(
 
 ## Documentación
 La documentación completa, se puede generar en un sitio local:
-1. Abre Julia en la carpeta `docs/`.
-2. Ejecuta `include("make.jl")`.
+1. Instala las dependencias: `julia --project=docs -e "using Pkg; Pkg.instantiate()"`.
+2. Ejecuta `julia --project=docs docs/make.jl`.
 3. Abre `docs/build/index.html` en tu navegador.

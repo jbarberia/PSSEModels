@@ -1,6 +1,13 @@
+"""
+    constraint_power_balance_psse(pm::AbstractPowerModel, i::Int; nw::Int=nw_id_default)
 
+Power balance at bus `i` using the load (`pd`, `qd`) and shunt (`bs`) *variables*.
 
-function constraint_power_balance(pm::_PM.AbstractPowerModel, i::Int; nw::Int=nw_id_default)
+`PowerModels.constraint_power_balance` takes loads and shunts as constants, so any
+of those variables left free would silently be disconnected from the network. Use this
+function with the variables created by `variable_standard_psse!`.
+"""
+function constraint_power_balance_psse(pm::_PM.AbstractPowerModel, i::Int; nw::Int=nw_id_default)
     bus         = _PM.ref(pm, nw, :bus, i)
     bus_arcs    = _PM.ref(pm, nw, :bus_arcs, i)
     bus_arcs_dc = _PM.ref(pm, nw, :bus_arcs_dc, i)
@@ -10,7 +17,7 @@ function constraint_power_balance(pm::_PM.AbstractPowerModel, i::Int; nw::Int=nw
     bus_shunts  = _PM.ref(pm, nw, :bus_shunts, i)
     bus_storage = _PM.ref(pm, nw, :bus_storage, i)
     
-    constraint_power_balance(pm, nw, i, bus_arcs, bus_arcs_dc, bus_arcs_sw, bus_gens, bus_storage, bus_loads, bus_shunts)
+    constraint_power_balance_psse(pm, nw, i, bus_arcs, bus_arcs_dc, bus_arcs_sw, bus_gens, bus_storage, bus_loads, bus_shunts)
 end
 
 
@@ -25,7 +32,7 @@ function constraint_ohms_y_oltc_from(pm::AbstractPowerModel, i::Int; nw::Int=nw_
     g_fr = branch["g_fr"]
     b_fr = branch["b_fr"]
 
-    constraint_ohms_y_oltc_from(pm, nw, f_bus, t_bus, f_idx, t_idx, g, b, g_fr, b_fr)
+    constraint_ohms_y_oltc_from(pm, nw, f_bus, t_bus, f_idx, t_idx, g, b, g_fr, b_fr, branch["tap"], branch["shift"])
 end
 
 
@@ -40,7 +47,7 @@ function constraint_ohms_y_oltc_to(pm::AbstractPowerModel, i::Int; nw::Int=nw_id
     g_to = branch["g_to"]
     b_to = branch["b_to"]
 
-    constraint_ohms_y_oltc_to(pm, nw, f_bus, t_bus, f_idx, t_idx, g, b, g_to, b_to)
+    constraint_ohms_y_oltc_to(pm, nw, f_bus, t_bus, f_idx, t_idx, g, b, g_to, b_to, branch["tap"], branch["shift"])
 end
 
 

@@ -1,0 +1,7 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+PSSE2PowerModels = "9e052817-6d02-48d2-a14c-d9a445c7d635"
+PSSEModels = "7f3ff4d2-08d3-4158-9bb7-42db9887d9c3"
+
+[sources]
+PSSEModels = {path = ".."}

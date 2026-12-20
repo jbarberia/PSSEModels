@@ -12,11 +12,11 @@ end
 
 
 function constraint_gen_reactive_bounds(pm::_PM.AbstractPowerModel, i::Int; nw::Int=nw_id_default)
-    if !(haskey(var(pm), :qg))
+    if !(haskey(var(pm, nw), :qg))
         return
     end    
-    gen = ref(pm, :gen, i)
-    qg  = var(pm, :qg, i)
+    gen = ref(pm, nw, :gen, i)
+    qg  = var(pm, nw, :qg, i)
     JuMP.@constraint(pm.model, qg <= gen["qmax"])
     JuMP.@constraint(pm.model, qg >= gen["qmin"])
 end

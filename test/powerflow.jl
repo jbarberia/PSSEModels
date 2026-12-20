@@ -1,3 +1,18 @@
+using PSSE2PowerModels
+using PSSEModels
+using PowerModels
+using Ipopt
+using JuMP
+using Test
+
+optimizer = JuMP.optimizer_with_attributes(
+    Ipopt.Optimizer,
+    "tol"=>1e-4,
+    "max_iter"=>200,
+    "print_level"=>5,
+    "nlp_scaling_method"=>"none", # No es necesario en version 64 bits
+)
+
 const test_files = [
     joinpath(@__DIR__, "ver2526pid.sav"),
     joinpath(@__DIR__, "V28p_Trs_2633_sin_py.sav")
@@ -35,7 +50,9 @@ for filename in test_files
         data = prepare_psse_data(filename)
 
         results_pm = solve_ac_pf(data, optimizer)    
-        results_pm["solution"]["branch"] = calc_branch_flow_ac(data)["branch"]
+        solved = deepcopy(data)
+        update_data!(solved, results_pm["solution"])
+        results_pm["solution"]["branch"] = calc_branch_flow_ac(solved)["branch"]
         sol_pm = results_pm["solution"]
         @test results_pm["termination_status"] in (LOCALLY_SOLVED, OPTIMAL)
         @test results_pm["primal_status"] == FEASIBLE_POINT
