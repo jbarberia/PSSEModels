@@ -19,9 +19,9 @@ const _PM = PowerModels
 
 function build_voltage_opt(pm::AbstractPowerModel)    
     # Usar las funciones modulares del template
-    PSSEModels.variable_standard_psse!(pm)
-    PSSEModels.constraint_standard_psse_branch!(pm)
-    PSSEModels.constraint_standard_psse_voltage!(pm)
+    variable_standard_psse!(pm)
+    constraint_standard_psse_branch!(pm)
+    constraint_standard_psse_voltage!(pm)
 
     # Personalización de restricciones de bus
     for (i, bus) in ref(pm, :ref_buses)
@@ -30,7 +30,7 @@ function build_voltage_opt(pm::AbstractPowerModel)
     end
 
     for (i, bus) in ref(pm, :bus)
-        constraint_power_balance(pm, i)
+        constraint_power_balance_psse(pm, i)
 
         # Lógica personalizada para PV Bus
         if length(ref(pm, :bus_gens, i)) > 0 && !(i in ids(pm, :ref_buses))
@@ -45,7 +45,7 @@ function build_voltage_opt(pm::AbstractPowerModel)
         end
     end
 
-    PSSEModels.constraint_standard_psse_dcline!(pm)
+    constraint_standard_psse_dcline!(pm)
 
     # Añadir restricciones de límites de tensión personalizadas
     for (i, bus) in ref(pm, :bus)

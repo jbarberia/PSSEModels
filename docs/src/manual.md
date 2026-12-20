@@ -47,6 +47,12 @@ function build_custom_opf(pm::AbstractPowerModel)
 end
 ```
 
+### Power balance
+
+Use `constraint_power_balance_psse`, not PowerModels' `constraint_power_balance`, with
+these building blocks. The PowerModels version takes loads and shunts as constants: a
+load or shunt variable that you leave free would not affect the network, without any error.
+
 ## 3. Extending the Library
 
 ### Adding New Variables
