@@ -29,7 +29,7 @@ function constraint_power_balance_psse(pm::_PM.AbstractActivePowerModel, n::Int,
 end
 
 
-function constraint_ohms_y_oltc_from(pm::AbstractActivePowerModel, n::Int, f_bus, t_bus, f_idx, t_idx, g, b, g_fr, b_fr)    
+function constraint_ohms_y_oltc_from(pm::AbstractActivePowerModel, n::Int, f_bus, t_bus, f_idx, t_idx, g, b, g_fr, b_fr, tap, ta)
     p_fr  = var(pm, n,  :p, f_idx)
     va_fr = var(pm, n, :va, f_bus)
     va_to = var(pm, n, :va, t_bus)
@@ -39,10 +39,10 @@ end
 
 
 """
-    constraint_ohms_y_oltc_to(pm::AbstractActivePowerModel, n::Int, f_bus, t_bus, f_idx, t_idx, g, b, g_fr, b_fr)
+    constraint_ohms_y_oltc_to(pm::AbstractActivePowerModel, n::Int, f_bus, t_bus, f_idx, t_idx, g, b, g_to, b_to, tap, ta)
 
 Symmetric active power model, no additional constraints required for the "to" side of the branch.
 """
-function constraint_ohms_y_oltc_to(pm::AbstractActivePowerModel, n::Int, f_bus, t_bus, f_idx, t_idx, g, b, g_fr, b_fr)
+function constraint_ohms_y_oltc_to(pm::AbstractActivePowerModel, n::Int, f_bus, t_bus, f_idx, t_idx, g, b, g_to, b_to, tap, ta)
     # nothing because symmetric model
 end

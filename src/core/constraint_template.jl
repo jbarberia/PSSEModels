@@ -32,7 +32,7 @@ function constraint_ohms_y_oltc_from(pm::AbstractPowerModel, i::Int; nw::Int=nw_
     g_fr = branch["g_fr"]
     b_fr = branch["b_fr"]
 
-    constraint_ohms_y_oltc_from(pm, nw, f_bus, t_bus, f_idx, t_idx, g, b, g_fr, b_fr)
+    constraint_ohms_y_oltc_from(pm, nw, f_bus, t_bus, f_idx, t_idx, g, b, g_fr, b_fr, branch["tap"], branch["shift"])
 end
 
 
@@ -47,7 +47,7 @@ function constraint_ohms_y_oltc_to(pm::AbstractPowerModel, i::Int; nw::Int=nw_id
     g_to = branch["g_to"]
     b_to = branch["b_to"]
 
-    constraint_ohms_y_oltc_to(pm, nw, f_bus, t_bus, f_idx, t_idx, g, b, g_to, b_to)
+    constraint_ohms_y_oltc_to(pm, nw, f_bus, t_bus, f_idx, t_idx, g, b, g_to, b_to, branch["tap"], branch["shift"])
 end
 
 
