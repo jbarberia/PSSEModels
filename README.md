@@ -37,7 +37,9 @@ println("Estado: ", result["termination_status"])
 ```
 
 ## Ejemplos y tests
-Los ejemplos tienen su propio entorno (requiere Julia 1.11 o superior):
+El repositorio es un *workspace* de Julia (requiere Julia 1.12 o superior): `test`, `docs` y
+`examples` tienen su propio `Project.toml` y comparten el `Manifest.toml` de la raíz. Los
+ejemplos se corren así:
 ```
 julia --project=examples -e "using Pkg; Pkg.instantiate()"
 julia --project=examples examples/run_opf.jl

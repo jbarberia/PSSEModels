@@ -7,3 +7,12 @@ authors = ["Juan Luis Barberia <50841177+jbarberia@users.noreply.github.com>"]
 JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
 PSSE2PowerModels = "9e052817-6d02-48d2-a14c-d9a445c7d635"
 PowerModels = "c36e90e8-916a-50a6-bd94-075b64ef4655"
+
+[workspace]
+projects = ["test", "docs", "examples"]
+
+[sources]
+PSSE2PowerModels = {url = "https://github.com/jbarberia/PSSE2PowerModels", rev = "main"}
+
+[compat]
+julia = "1.12"
